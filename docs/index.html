@@ -4,25 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyExe VPN - Free Stealth VPN Client for Windows</title>
-<meta name="description" content="MyExe VPN is a free, experimental, stealth-focused VPN client for Windows. One-click connect with automatic server discovery, a system-wide tunnel, DPI-resistant stealth, and Wi-Fi hotspot sharing.">
+<meta name="description" content="MyExe VPN is a free, stealth-focused VPN client for Windows. One-click connect with automatic server discovery, a system-wide tunnel, DPI-resistant stealth, leak protection and Wi-Fi hotspot sharing.">
 <meta name="keywords" content="MyExe VPN, free VPN Windows, stealth VPN, DPI bypass, anti-censorship, VPN client, WireGuard, Shadowsocks, VLESS, Trojan, Hysteria2, TUIC, SSH tunnel, Windows VPN app">
 <link rel="canonical" href="https://sirbits.github.io/myexe-vpn-releases/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#c15f3c">
 
-<!-- Open Graph / social -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyExe VPN">
 <meta property="og:title" content="MyExe VPN - Free Stealth VPN Client for Windows">
-<meta property="og:description" content="Free, experimental stealth VPN for Windows: one-click connect, automatic server discovery, system-wide tunnel, and Wi-Fi hotspot sharing.">
+<meta property="og:description" content="Free stealth VPN for Windows: one-click connect, automatic server discovery, system-wide tunnel, leak protection and Wi-Fi hotspot sharing.">
 <meta property="og:url" content="https://sirbits.github.io/myexe-vpn-releases/">
+<meta property="og:image" content="https://sirbits.github.io/myexe-vpn-releases/assets/icon-256.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="MyExe VPN - Free Stealth VPN Client for Windows">
-<meta name="twitter:description" content="Free, experimental stealth VPN for Windows: one-click connect, automatic server discovery, system-wide tunnel, and Wi-Fi hotspot sharing.">
-<meta property="og:image" content="https://sirbits.github.io/myexe-vpn-releases/assets/icon-256.png">
+<meta name="twitter:description" content="Free stealth VPN for Windows: one-click connect, automatic server discovery, system-wide tunnel, leak protection and Wi-Fi hotspot sharing.">
 <meta name="twitter:image" content="https://sirbits.github.io/myexe-vpn-releases/assets/icon-256.png">
 
-<!-- Structured data: helps search engines show a rich software result -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,9 +28,9 @@
   "name": "MyExe VPN",
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "SecurityApplication",
-  "description": "A free, experimental, stealth-focused VPN client for Windows with one-click connect, automatic server discovery, a system-wide tunnel, DPI-resistant stealth, and Wi-Fi hotspot sharing.",
+  "description": "A free, stealth-focused VPN client for Windows with one-click connect, automatic server discovery, a system-wide tunnel, DPI-resistant stealth, leak protection and Wi-Fi hotspot sharing.",
   "downloadUrl": "https://github.com/sirbits/myexe-vpn-releases/releases/latest",
-  "softwareVersion": "1.0.0",
+  "softwareVersion": "1.2.3",
   "url": "https://sirbits.github.io/myexe-vpn-releases/",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
@@ -42,94 +40,335 @@
 
 <style>
   :root{
-    --bg:#faf6f2; --panel:#fff; --txt:#211e1b; --muted:#6b6560;
-    --line:#e7dfd6; --accent:#c15f3c; --accentdim:#f3e3da;
+    --bg:#fbf8f4; --bg2:#f4eee7; --panel:#ffffff; --txt:#1f1b18; --muted:#665f59;
+    --line:#e6ddd3; --accent:#b9532f; --accent-ink:#ffffff; --accent-soft:#f5e4da;
+    --ok:#2f7d4f; --shadow:0 1px 2px rgba(60,40,25,.06),0 8px 24px rgba(60,40,25,.07);
   }
-  :root:not([data-theme="light"]){}
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#1a1714; --panel:#231f1b; --txt:#f0e9e2; --muted:#a79e95;
-      --line:#352f29; --accent:#e07a52; --accentdim:#36271f;
+      --bg:#171411; --bg2:#1d1916; --panel:#221e1a; --txt:#f2ebe4; --muted:#a99f96;
+      --line:#352e28; --accent:#e37d55; --accent-ink:#1b130e; --accent-soft:#33251d;
+      --ok:#6cc08c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
     }
   }
   :root[data-theme="dark"]{
-    --bg:#1a1714; --panel:#231f1b; --txt:#f0e9e2; --muted:#a79e95;
-    --line:#352f29; --accent:#e07a52; --accentdim:#36271f;
+    --bg:#171411; --bg2:#1d1916; --panel:#221e1a; --txt:#f2ebe4; --muted:#a99f96;
+    --line:#352e28; --accent:#e37d55; --accent-ink:#1b130e; --accent-soft:#33251d;
+    --ok:#6cc08c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--txt);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
-  header{text-align:center;padding:72px 16px 40px}
-  .logo{width:88px;height:88px;display:block;margin:0 auto 18px}
-  h1{font-size:34px;margin:0 0 10px;letter-spacing:-.02em}
-  .tag{font-size:19px;color:var(--muted);max-width:620px;margin:0 auto 10px}
-  .badge{display:inline-block;margin-top:8px;padding:3px 12px;border:1px solid var(--accent);
-    border-radius:999px;color:var(--accent);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 6px}
-  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:600;
-    text-decoration:none;font-size:16px}
-  .btn.primary{background:var(--accent);color:#fff}
-  .btn.ghost{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
-  .sub{text-align:center;color:var(--muted);font-size:13.5px;margin-top:6px}
-  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:28px;margin:22px 0}
-  h2{font-size:22px;margin:0 0 16px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}}
-  .feat h3{margin:0 0 4px;font-size:16px}
-  .feat p{margin:0;color:var(--muted);font-size:14.5px}
-  ol{padding-left:20px}ol li{margin:8px 0}
-  code{background:var(--accentdim);padding:2px 6px;border-radius:5px;font-size:13.5px}
-  .note{background:var(--accentdim);border:1px solid var(--line);border-radius:10px;
-    padding:14px 16px;font-size:14px;color:var(--txt)}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 16px 60px}
+    font:16px/1.6 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
   a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Top bar */
+  .bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;
+    color:var(--txt);text-decoration:none;letter-spacing:-.01em}
+  .brand img{width:30px;height:30px}
+  .nav{display:flex;gap:22px;margin-left:auto}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500}
+  .nav a:hover{color:var(--txt)}
+  @media (max-width:720px){.nav{display:none}.bar .btn{margin-left:auto}}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;
+    padding:0 22px;border-radius:8px;font-weight:600;font-size:15.5px;text-decoration:none;
+    border:1px solid transparent;white-space:nowrap}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{background:var(--panel);color:var(--txt);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--muted)}
+  .btn.small{height:36px;padding:0 16px;font-size:14px}
+  .btn svg{width:18px;height:18px;flex:none}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* Hero */
+  .hero{padding:76px 0 56px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(34px,5.4vw,54px);line-height:1.1;letter-spacing:-.03em;margin:20px auto 16px;
+    max-width:760px;text-wrap:balance}
+  .lead{font-size:clamp(17px,2vw,19.5px);color:var(--muted);max-width:640px;margin:0 auto;text-wrap:pretty}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:32px 0 14px}
+  .meta{color:var(--muted);font-size:14px;margin:0}
+  .meta b{color:var(--txt);font-weight:600}
+
+  /* Facts strip */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);
+    border-radius:12px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+  .facts div{padding:20px 16px;text-align:center;border-left:1px solid var(--line)}
+  .facts div:first-child{border-left:0}
+  .facts b{display:block;font-size:20px;letter-spacing:-.01em}
+  .facts span{color:var(--muted);font-size:13.5px}
+  @media (max-width:720px){
+    .facts{grid-template-columns:1fr 1fr}
+    .facts div:nth-child(3){border-left:0}
+    .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+
+  /* Sections */
+  section{padding:72px 0 0}
+  .eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;margin:0 0 8px}
+  h2{font-size:clamp(26px,3.4vw,34px);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+  .sec-lead{color:var(--muted);max-width:620px;margin:0 0 30px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .ico{width:40px;height:40px;border-radius:9px;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .ico svg{width:21px;height:21px}
+  .card h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
+    font-size:13.5px;color:var(--muted);font-weight:500}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+  @media (max-width:800px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;
+    border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14.5px;margin-bottom:12px}
+  .steps h3{margin:0 0 6px;font-size:16.5px}
+  .steps p{margin:0;color:var(--muted);font-size:14.5px}
+  code{background:var(--accent-soft);padding:2px 6px;border-radius:5px;font-size:13px;
+    font-family:Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media (max-width:800px){.two{grid-template-columns:1fr}}
+  .panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .panel h3{margin:0 0 8px;font-size:16px}
+  .panel p,.panel li{color:var(--muted);font-size:14.5px;margin:0}
+  .panel ul{margin:0;padding-left:18px}
+  .panel li{margin:4px 0}
+
+  /* FAQ */
+  .faq{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+  details{border-top:1px solid var(--line)}
+  details:first-child{border-top:0}
+  summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;display:flex;
+    justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1;font-weight:400}
+  details[open] summary::after{content:"\2212"}
+  details p{margin:0;padding:0 22px 20px;color:var(--muted);font-size:15px;max-width:760px}
+
+  /* Closing call to action */
+  .close{margin-top:72px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:44px 24px;text-align:center;box-shadow:var(--shadow)}
+  .close h2{margin-bottom:8px}
+  .close p{color:var(--muted);margin:0 auto 24px;max-width:520px}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none;margin-left:18px}
+  footer a:first-child{margin-left:0}
+  footer a:hover{color:var(--txt)}
+  .legal{max-width:1040px;margin:14px auto 0;padding:0 20px;font-size:12.5px;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <img class="logo" src="assets/logo.svg" width="88" height="88" alt="MyExe VPN logo">
-  <h1>MyExe VPN</h1>
-  <p class="tag">A free, stealth-focused VPN client for Windows. One click to
-  connect - it finds and tests working servers for you and keeps working on
-  restrictive networks.</p>
-  <div class="badge">Experimental</div>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" width="30" height="30" alt="">MyExe VPN</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/sirbits/myexe-vpn-releases/releases">Releases</a>
+    </nav>
+    <a class="btn primary small" data-dl href="https://github.com/sirbits/myexe-vpn-releases/releases/latest">Download</a>
+  </div>
+</div>
+
+<header class="hero wrap" id="top">
+  <span class="pill"><i></i><span data-ver>Version 1.2.3</span> for Windows</span>
+  <h1>Private, open internet on any network</h1>
+  <p class="lead">MyExe VPN is a free VPN client for Windows. It finds and tests working
+  servers for you, protects your whole PC in one click, and keeps working on networks
+  that block or throttle VPN traffic.</p>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/sirbits/myexe-vpn-releases/releases/latest">Download for Windows</a>
+    <a class="btn primary" data-dl href="https://github.com/sirbits/myexe-vpn-releases/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+      Download for Windows</a>
     <a class="btn ghost" href="https://github.com/sirbits/myexe-vpn-releases/releases">All releases</a>
   </div>
-  <p class="sub">Windows 10 / 11 · 64-bit · Free</p>
+  <p class="meta"><b>Free</b> · Windows 10 and 11, 64-bit · Code-signed installer<span data-size></span></p>
 </header>
 
 <main class="wrap">
-  <section>
-    <h2>What it does</h2>
+  <div class="facts">
+    <div><b>1 click</b><span>to connect in AUTO mode</span></div>
+    <div><b>10+ protocols</b><span>for your own servers</span></div>
+    <div><b>Whole PC</b><span>system-wide tunnel</span></div>
+    <div><b>Kill-switch</b><span>no leaks on a drop</span></div>
+  </div>
+
+  <section id="features">
+    <p class="eyebrow">Features</p>
+    <h2>Everything handled for you, or fully under your control</h2>
+    <p class="sec-lead">Use AUTO mode and never think about servers, or bring your own and
+    decide exactly where your traffic goes.</p>
     <div class="grid">
-      <div class="feat"><h3>One-click connect</h3><p>AUTO mode discovers, tests and ranks working servers, then picks the fastest. No server list to manage.</p></div>
-      <div class="feat"><h3>Bring your own servers</h3><p>USER mode runs your own configs or subscription links: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC, SSH, WireGuard and more.</p></div>
-      <div class="feat"><h3>System-wide tunnel</h3><p>Route all PC traffic through a TUN adapter - no per-app proxy setup. Falls back to a system proxy automatically.</p></div>
-      <div class="feat"><h3>Stealth built in</h3><p>DPI-resistant handshake, TLS fragmentation and traffic shaping help the connection survive deep-packet inspection.</p></div>
-      <div class="feat"><h3>Share to your phone</h3><p>Turn your PC into a Wi-Fi hotspot that shares the protected connection, with a captive-portal login and per-device access.</p></div>
-      <div class="feat"><h3>Safety controls</h3><p>Block-direct / kill-switch so nothing leaks around the tunnel, plus optional bridges and encrypted DNS.</p></div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 9-11h-6z"/></svg></div>
+        <h3>One-click connect</h3>
+        <p>AUTO mode continuously discovers, tests and ranks working servers, picks the fastest, and switches on its own when one slows down or fails.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>Bring your own servers</h3>
+        <p>USER mode runs only the configs or subscription links you import, across all the major proxy and VPN protocols.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>System-wide tunnel</h3>
+        <p>All PC traffic goes through a TUN adapter, with no proxy to set up in each app. It falls back to a system proxy automatically.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="m4 4 16 16"/></svg></div>
+        <h3>Stealth built in</h3>
+        <p>Adaptive DPI evasion, TLS fragmentation, CDN domain-fronting and traffic shaping help the connection survive deep-packet inspection.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.800-1.200 8-4.500 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Leak protection</h3>
+        <p>A host-wide kill-switch blocks traffic the instant a connection drops, and fake-DNS keeps DNS queries from exposing your browsing.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500a10 10 0 0 1 14 0"/><path d="M8.500 16a5 5 0 0 1 7 0"/><path d="M2 9a14.500 14.500 0 0 1 20 0"/><path d="M12 19.500h.010"/></svg></div>
+        <h3>Wi-Fi hotspot sharing</h3>
+        <p>Turn your PC into a hotspot that shares the protected connection, with a captive-portal login and per-device access control.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.300-5.600"/><path d="M20 4v5h-5"/></svg></div>
+        <h3>Keeps trying until it connects</h3>
+        <p>After a failed attempt the app tries a different connection strategy each time, and remembers what worked on each network.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></svg></div>
+        <h3>Knows your carrier</h3>
+        <p>Recognises mobile operators and carrier home routers and adapts the connection to the network you are on.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.600 5.600 12.800 12.800"/></svg></div>
+        <h3>Blocks ads and trackers</h3>
+        <p>A self-updating blocklist stops ad and tracker domains for your whole PC and for every device on the hotspot.</p>
+      </div>
+    </div>
+    <div class="chips" aria-label="Supported protocols">
+      <span>VLESS</span><span>VMess</span><span>Trojan</span><span>Shadowsocks</span><span>Hysteria2</span>
+      <span>TUIC</span><span>WireGuard</span><span>SSH</span><span>SSR</span><span>Snell</span>
     </div>
   </section>
 
-  <section>
-    <h2>Install</h2>
-    <ol>
-      <li>Download <code>MyExe-VPN-Setup-&lt;version&gt;.exe</code> from the <a href="https://github.com/sirbits/myexe-vpn-releases/releases/latest">Releases</a> page.</li>
-      <li>Run the installer. As a new, unsigned app, Windows SmartScreen may warn you - click <strong>More info → Run anyway</strong>.</li>
-      <li>Launch MyExe VPN. For the system-wide tunnel and the hotspot, allow the <strong>Administrator</strong> prompt.</li>
+  <section id="install">
+    <p class="eyebrow">Install</p>
+    <h2>Up and running in three steps</h2>
+    <p class="sec-lead">No account and no setup wizard to work through.</p>
+    <ol class="steps">
+      <li><h3>Download</h3><p>Get <code>MyExe-VPN-Setup-&lt;version&gt;.exe</code> from the <a data-dl href="https://github.com/sirbits/myexe-vpn-releases/releases/latest">latest release</a>.</p></li>
+      <li><h3>Install</h3><p>Run the installer. If Windows SmartScreen warns, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p></li>
+      <li><h3>Connect</h3><p>Open MyExe VPN and press connect. Approve the <strong>Administrator</strong> prompt for the system-wide tunnel or the hotspot.</p></li>
     </ol>
-    <p class="note"><strong>Experimental:</strong> early software under active development - expect rough edges and breaking changes between releases. Use at your own risk; provided as-is, without warranty. For lawful privacy and an open internet.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>System requirements</h3>
+        <ul>
+          <li>Windows 10 or Windows 11, 64-bit</li>
+          <li>Administrator rights for the tunnel and the hotspot</li>
+          <li>A Wi-Fi adapter, for hotspot sharing</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Verify your download</h3>
+        <p>Right-click the installer, open <strong>Properties</strong>, then <strong>Digital Signatures</strong>.
+        The signer should be <strong>Team zeru</strong>. If it is not, do not run the file.</p>
+      </div>
+    </div>
   </section>
+
+  <section id="faq">
+    <p class="eyebrow">FAQ</p>
+    <h2 style="margin-bottom:26px">Common questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is MyExe VPN really free?</summary>
+        <p>Yes. It is free of charge for personal, non-commercial use.</p>
+      </details>
+      <details>
+        <summary>Why does Windows SmartScreen warn about the installer?</summary>
+        <p>SmartScreen warns about files from publishers it has not seen often. The installer is code-signed, but by an independent developer rather than a large vendor.</p>
+      </details>
+      <details>
+        <summary>Do I need to run it as Administrator?</summary>
+        <p>Only for the system-wide tunnel and the Wi-Fi hotspot, because Windows requires it to create the network adapter. Ordinary proxy mode works without administrator rights.</p>
+      </details>
+      <details>
+        <summary>Whose servers does AUTO mode use?</summary>
+        <p>AUTO mode may route you through community or public servers operated by third parties. Treat those connections as you would any public network, or use USER mode with servers you trust.</p>
+      </details>
+      <details>
+        <summary>Is it stable?</summary>
+        <p>MyExe VPN is experimental and under active development. Expect rough edges and changes between releases. It is provided as-is, without warranty.</p>
+      </details>
+      <details>
+        <summary>Is the source code available?</summary>
+        <p>No. The project publishes installer downloads and documentation only.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="close">
+    <h2>Get MyExe VPN</h2>
+    <p>Free for Windows 10 and 11. Install it and connect in under a minute.</p>
+    <a class="btn primary" data-dl href="https://github.com/sirbits/myexe-vpn-releases/releases/latest">Download for Windows</a>
+  </div>
 </main>
 
 <footer>
-  <p><a href="https://github.com/sirbits/myexe-vpn-releases">GitHub</a> ·
-     <a href="https://github.com/sirbits/myexe-vpn-releases/issues">Report an issue</a></p>
-  <p>© 2026 sirbits · Team zeru</p>
+  <div class="wrap">
+    <span>&copy; 2026 sirbits · Team zeru</span>
+    <span>
+      <a href="https://github.com/sirbits/myexe-vpn-releases">GitHub</a>
+      <a href="https://github.com/sirbits/myexe-vpn-releases/blob/main/RELEASE_NOTES.md">Release notes</a>
+      <a href="https://github.com/sirbits/myexe-vpn-releases/blob/main/LICENSE">License</a>
+      <a href="https://github.com/sirbits/myexe-vpn-releases/issues">Report an issue</a>
+    </span>
+  </div>
+  <p class="legal">For lawful privacy and access to an open internet. You are responsible for
+  complying with your local laws and with the terms of the services you use.</p>
 </footer>
+
+<script>
+// Show the newest version and link the buttons straight to its installer.
+// If the lookup fails, the buttons keep pointing at the latest release page.
+fetch('https://api.github.com/repos/sirbits/myexe-vpn-releases/releases/latest')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (rel) {
+    if (!rel) return;
+    var ver = String(rel.tag_name || '').replace(/^v/, '');
+    var exe = (rel.assets || []).filter(function (a) { return /\.exe$/i.test(a.name); })[0];
+    if (ver) document.querySelectorAll('[data-ver]').forEach(function (e) { e.textContent = 'Version ' + ver; });
+    if (!exe) return;
+    document.querySelectorAll('[data-dl]').forEach(function (a) { a.href = exe.browser_download_url; });
+    var size = document.querySelector('[data-size]');
+    if (size && exe.size) size.textContent = ' · ' + Math.round(exe.size / 1048576) + ' MB';
+  })
+  .catch(function () {});
+</script>
 </body>
 </html>
